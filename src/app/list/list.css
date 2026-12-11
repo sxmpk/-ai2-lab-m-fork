@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  max-width: 24rem;
+  padding: 0.75rem;
+  border: 1px solid #777;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0645ad;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

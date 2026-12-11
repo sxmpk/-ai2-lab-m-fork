@@ -1,0 +1,12 @@
+<div>Random component (max = {{ max() }})</div>
+<button type="button" (click)="draw()">Losuj</button>
+<output>
+  @if (drawn(); as value) {
+    {{ value }}
+    @if (value < 0.5 * max()) {
+      <span class="lower">dolna połowa wartości</span>
+    } @else {
+      <span class="upper">górna połowa wartości</span>
+    }
+  }
+</output>

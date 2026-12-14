@@ -1,0 +1,32 @@
+ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+li span {
+  overflow-wrap: anywhere;
+}
+
+button {
+  grid-column: 3;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #b91c1c;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #b91c1c;
+  font: inherit;
+}

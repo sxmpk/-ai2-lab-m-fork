@@ -15,6 +15,21 @@ h1 {
   font-size: 1.75rem;
 }
 
+nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+nav a {
+  color: inherit;
+}
+
+nav .current {
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
 main {
   padding: 1.5rem;
 }

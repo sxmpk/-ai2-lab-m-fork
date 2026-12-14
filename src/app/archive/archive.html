@@ -1,0 +1,26 @@
+<h2>Archiwum zadań</h2>
+@if (error) {
+  <p role="alert">{{ error }}</p>
+}
+@if (tasks.length) {
+  <ul>
+    @for (task of tasks; track task.id) {
+      <li>
+        <span>{{ task.title }}</span>
+        @if (task.deadline) {
+          <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
+        }
+        <button
+          type="button"
+          [disabled]="deleting.has(task.id)"
+          [attr.aria-label]="'Usuń zadanie: ' + task.title"
+          (click)="delete(task)"
+        >
+          Delete
+        </button>
+      </li>
+    }
+  </ul>
+} @else if (!loading && !error) {
+  <p>Archiwum jest puste.</p>
+}

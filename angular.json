@@ -58,6 +58,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 55857
+          },
           "configurations": {
             "production": {
               "buildTarget": "lab-l:build:production"

@@ -1,0 +1,49 @@
+<h2>Zadania bieżące</h2>
+<form #taskForm="ngForm" (ngSubmit)="addTask(taskForm)">
+  <label>
+    Nazwa zadania
+    <input name="title" [(ngModel)]="newTask.title" [disabled]="adding" required />
+  </label>
+  <label>
+    Termin (opcjonalnie)
+    <input type="date" name="deadline" [(ngModel)]="newTask.deadline" [disabled]="adding" />
+  </label>
+  <button type="submit" [disabled]="taskForm.invalid || loading || adding || archiving">
+    Dodaj zadanie
+  </button>
+</form>
+
+@if (error) {
+  <p role="alert">{{ error }}</p>
+}
+@if (tasks.length) {
+  <ul>
+    @for (task of tasks; track task.id) {
+      <li [class.completed]="task.completed">
+        <span>{{ task.title }}</span>
+        @if (task.deadline) {
+          <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
+        }
+        <input
+          #checkbox
+          #status="ngModel"
+          type="checkbox"
+          [(ngModel)]="task.completed"
+          [disabled]="loading || archiving || updating.has(task.id)"
+          [attr.aria-label]="'Oznacz jako wykonane: ' + task.title"
+          (change)="handleChange(task, checkbox.checked, status)"
+        />
+      </li>
+    }
+  </ul>
+} @else if (!loading && !error) {
+  <p>Brak bieżących zadań.</p>
+}
+<button
+  class="archive-completed"
+  type="button"
+  [disabled]="archiveDisabled"
+  (click)="archiveCompleted()"
+>
+  Archive Completed
+</button>

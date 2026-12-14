@@ -1,13 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { List } from './list/list';
-import { Random } from './random/random';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [Random, List],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('LAB J Igor Borzyszkowski (55857)');
-}
+export class App {}

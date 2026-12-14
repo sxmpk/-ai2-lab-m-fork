@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "lab-j": {
+    "lab-l": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -60,10 +60,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "lab-j:build:production"
+              "buildTarget": "lab-l:build:production"
             },
             "development": {
-              "buildTarget": "lab-j:build:development"
+              "buildTarget": "lab-l:build:development"
             }
           },
           "defaultConfiguration": "development"

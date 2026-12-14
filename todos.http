@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:54857/todos
+
+### Lista zadań
+GET {{baseUrl}}
+Accept: application/json
+
+### Dodanie zadania — przy oryginalnym todos.json otrzyma ID 3
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "First Task",
+  "deadline": "2030-01-01",
+  "completed": false,
+  "archived": false
+}
+
+### Oznaczenie zadania jako wykonanego
+PUT {{baseUrl}}/3
+Content-Type: application/json
+
+{
+  "title": "First Task",
+  "deadline": "2030-01-01",
+  "completed": true,
+  "archived": false
+}
+
+### Przeniesienie zadania do archiwum
+PUT {{baseUrl}}/3
+Content-Type: application/json
+
+{
+  "title": "First Task",
+  "deadline": "2030-01-01",
+  "completed": true,
+  "archived": true
+}

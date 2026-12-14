@@ -1,11 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { finalize } from 'rxjs';
 import { Task } from '../task';
 import { Tasks as TasksService } from '../tasks';
 
 @Component({
   selector: 'app-archive',
-  imports: [],
+  imports: [MatButtonModule, MatCardModule],
   templateUrl: './archive.html',
   styleUrl: './archive.css',
 })

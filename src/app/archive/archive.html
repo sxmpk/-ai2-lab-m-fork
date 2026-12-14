@@ -6,18 +6,27 @@
   <ul>
     @for (task of tasks; track task.id) {
       <li>
-        <span>{{ task.title }}</span>
-        @if (task.deadline) {
-          <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
-        }
-        <button
-          type="button"
-          [disabled]="deleting.has(task.id)"
-          [attr.aria-label]="'Usuń zadanie: ' + task.title"
-          (click)="delete(task)"
-        >
-          Delete
-        </button>
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            @if (task.deadline) {
+              <mat-card-subtitle>
+                <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
+              </mat-card-subtitle>
+            }
+            <mat-card-title>{{ task.title }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-actions align="end">
+            <button
+              matButton="outlined"
+              type="button"
+              [disabled]="deleting.has(task.id)"
+              [attr.aria-label]="'Usuń zadanie: ' + task.title"
+              (click)="delete(task)"
+            >
+              Delete
+            </button>
+          </mat-card-actions>
+        </mat-card>
       </li>
     }
   </ul>

@@ -19,11 +19,13 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('should render the title and navigation in the toolbar', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toBe('Backend-Based Task Manager');
+    expect(compiled.querySelector('mat-toolbar h1')?.textContent).toBe('Backend-Based Task Manager');
+    const links = [...compiled.querySelectorAll('mat-toolbar nav a')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/tasks', '/archive']);
   });
 
   it('should redirect to the active task list and show its deadline', async () => {
@@ -42,8 +44,9 @@ describe('App', () => {
     fixture.detectChanges();
 
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('li')?.textContent).toContain('Hello World');
+    expect(element.querySelector('mat-card-title')?.textContent).toBe('Hello World');
     expect(element.querySelector('time')?.textContent).toBe('1900-01-01');
+    expect(element.querySelector<HTMLButtonElement>('.archive-completed')?.disabled).toBeTrue();
     http.verify();
   });
 
@@ -61,18 +64,34 @@ describe('App', () => {
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelectorAll('mat-form-field mat-hint').length).toBe(2);
     const title = element.querySelector<HTMLInputElement>('input[name="title"]')!;
     const deadline = element.querySelector<HTMLInputElement>('input[name="deadline"]')!;
+    const submit = element.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(submit.disabled).toBeTrue();
+
+    title.value = '   ';
+    title.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(submit.disabled).toBeTrue();
+
     title.value = '  Przygotować raport  ';
-    deadline.value = '2030-01-15';
+    deadline.value = '1/15/2030';
     title.dispatchEvent(new Event('input'));
     deadline.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(submit.disabled).toBeFalse();
+
+    element.querySelector<HTMLButtonElement>('mat-datepicker-toggle button')!.click();
+    fixture.detectChanges();
+    document.querySelector<HTMLButtonElement>('mat-calendar [aria-label="January 16, 2030"]')!.click();
+    fixture.detectChanges();
     element.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
 
     const request = http.expectOne({ method: 'POST', url });
     expect(request.request.body).toEqual({
       title: 'Przygotować raport',
-      deadline: '2030-01-15',
+      deadline: '2030-01-16',
       completed: false,
       archived: false,
     });
@@ -101,7 +120,8 @@ describe('App', () => {
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
-    const checkbox = element.querySelector<HTMLInputElement>('li input')!;
+    const checkbox = element.querySelector<HTMLInputElement>('mat-checkbox input')!;
+    expect(checkbox.getAttribute('aria-label')).toBe('Oznacz jako wykonane: Hello World');
     const completed = { ...task, completed: true };
 
     checkbox.click();
@@ -149,7 +169,7 @@ describe('App', () => {
     http.expectOne(`${url}?archived=false`).flush([second, active]);
     fixture.detectChanges();
 
-    expect([...element.querySelectorAll('li span')].map((item) => item.textContent)).toEqual([
+    expect([...element.querySelectorAll('mat-card-title')].map((item) => item.textContent)).toEqual([
       'Drugie',
       'Trzecie',
     ]);
@@ -176,7 +196,7 @@ describe('App', () => {
     http.expectOne({ method: 'DELETE', url: `${url}/1` }).flush({});
     fixture.detectChanges();
 
-    expect([...element.querySelectorAll('main li span')].map((item) => item.textContent)).toEqual([
+    expect([...element.querySelectorAll('mat-card-title')].map((item) => item.textContent)).toEqual([
       'Drugie',
     ]);
     http.verify();

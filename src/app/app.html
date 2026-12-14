@@ -1,9 +1,27 @@
 <header>
-  <h1>Backend-Based Task Manager</h1>
-  <nav aria-label="Widoki zadań">
-    <a routerLink="/tasks" routerLinkActive="current" ariaCurrentWhenActive="page">Zadania</a>
-    <a routerLink="/archive" routerLinkActive="current" ariaCurrentWhenActive="page">Archiwum</a>
-  </nav>
+  <mat-toolbar>
+    <h1>Backend-Based Task Manager</h1>
+    <nav aria-label="Widoki zadań">
+      <a
+        matButton
+        routerLink="/tasks"
+        queryParamsHandling="preserve"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+      >
+        Zadania
+      </a>
+      <a
+        matButton
+        routerLink="/archive"
+        queryParamsHandling="preserve"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+      >
+        Archiwum
+      </a>
+    </nav>
+  </mat-toolbar>
 </header>
 <main>
   <router-outlet />

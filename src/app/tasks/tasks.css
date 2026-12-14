@@ -1,20 +1,19 @@
 form {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: start;
   gap: 0.75rem;
+  max-width: 40rem;
   margin-bottom: 1rem;
 }
 
-form label {
-  display: grid;
-  gap: 0.25rem;
+form mat-form-field {
+  flex: 1 1 12rem;
+  min-width: 0;
 }
 
-form input,
 form button {
-  padding: 0.4rem 0.6rem;
-  font: inherit;
+  margin-top: 0.5rem;
 }
 
 ul {
@@ -26,47 +25,16 @@ ul {
   list-style: none;
 }
 
-li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-}
-
-li input {
-  grid-column: 3;
-}
-
-li span {
+mat-card-title {
   overflow-wrap: anywhere;
 }
 
-li.completed span {
-  color: #475569;
+.completed mat-card-title,
+.completed mat-card-subtitle {
+  color: var(--mat-sys-on-surface-variant);
   text-decoration: line-through;
-}
-
-time {
-  grid-column: 2;
-  padding: 0.15rem 0.4rem;
-  border-radius: 0.25rem;
-  background: #ffd273;
-  font-variant-numeric: tabular-nums;
 }
 
 .archive-completed {
   margin-top: 1rem;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid #31367b;
-  border-radius: 0.25rem;
-  background: #31367b;
-  color: #fff;
-  font: inherit;
-}
-
-.archive-completed:disabled {
-  opacity: 0.55;
 }
